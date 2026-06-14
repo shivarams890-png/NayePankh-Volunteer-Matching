@@ -1,239 +1,327 @@
 # 🤝 NayePankh Volunteer Matching ML Project
 
-## 📋 Project Contents
+## 🔗 GitHub Repository
 
-This project contains:
-- `Volunteer-match.csv`: the dataset with volunteer records
-- `volunteer.ipynb`: a Jupyter notebook that loads the dataset, preprocesses it, trains models, and saves plots
-- `charts/`: generated visualization images
-- `screenshots/`: saved model output screenshots
+Repository Link:
+
+https://github.com/shivarams890-png/NayePankh-Volunteer-Matching
 
 ---
 
-## 📊 Dataset
+## 📋 Project Overview
 
-### File
+NayePankh Volunteer Matching is a Machine Learning-based classification project that predicts the most suitable organization type for volunteers based on their demographic details, availability, location, and skills.
+
+This project demonstrates the complete Machine Learning workflow including:
+
+* Data Collection
+* Data Preprocessing
+* Feature Engineering
+* Skills Encoding using MultiLabelBinarizer
+* Model Building
+* Model Evaluation
+* Data Visualization
+
+---
+
+## 📊 Dataset Information
+
+### Dataset File
+
 `Volunteer-match.csv`
 
-### Columns
-- Volunteer Name
-- Age
-- Gender
-- Skills
-- Availability
-- Location
-- Type of Organization
+### Dataset Features
 
-### Records
-- 64 volunteer records
-- 3 organization classes:
-  - Healthcare
-  - Youth Development
-  - Pet and Animal Service
+| Feature              | Description                   |
+| -------------------- | ----------------------------- |
+| Volunteer Name       | Name of volunteer             |
+| Age                  | Age of volunteer              |
+| Gender               | Gender of volunteer           |
+| Skills               | Skills possessed by volunteer |
+| Availability         | Full-time / Part-time         |
+| Location             | Volunteer location            |
+| Type of Organization | Target organization category  |
 
-### Actual use in notebook
-The notebook uses these input features:
-- `Age`
-- `Gender`
-- `Availability`
-- `Location`
+### Dataset Statistics
 
-The target column is:
-- `Type of Organization`
+* Total Records: 64
+* Number of Classes: 3
+* Classification Type: Multi-Class Classification
 
-The `Skills` column is present in the dataset but is not used by the notebook.
+### Organization Categories
+
+* Healthcare
+* Youth Development
+* Pet and Animal Service
 
 ---
 
-## 🔧 Libraries Used
+## 🔧 Technologies Used
 
-The notebook uses these Python libraries:
-- `pandas`
-- `scikit-learn`
-- `matplotlib`
+* Python 3
+* Pandas
+* NumPy
+* Matplotlib
+* Scikit-Learn
+* Jupyter Notebook
 
 ---
 
-## 🧠 Modeling Pipeline in `volunteer.ipynb`
+## ⚙️ Data Preprocessing
 
-1. Load `Volunteer-match.csv` with `pandas`
-2. Encode categorical fields with `LabelEncoder`
-   - `Gender`
-   - `Availability`
-   - `Location`
-   - `Type of Organization`
-3. Select features: `Age`, `Gender`, `Availability`, `Location`
-4. Split data into train/test sets
-5. Train and evaluate:
-   - `LogisticRegression`
-   - `RandomForestClassifier`
-6. Save plots as JPEG images in `charts/`
+The following preprocessing techniques were applied:
+
+### 1. Data Cleaning
+
+* Dataset loaded using Pandas
+* Checked for missing values
+* Prepared data for Machine Learning
+
+### 2. Label Encoding
+
+Categorical columns were converted into numerical values using LabelEncoder.
+
+Encoded columns:
+
+* Gender
+* Availability
+* Location
+* Type of Organization
+
+### 3. Skills Encoding
+
+The Skills column contains multiple skills for each volunteer.
+
+MultiLabelBinarizer was used to convert skills into binary numerical features suitable for Machine Learning models.
+
+### 4. Feature Selection
+
+Input Features:
+
+* Age
+* Gender
+* Availability
+* Location
+* Encoded Skills
+
+Target Feature:
+
+* Type of Organization
+
+### 5. Train-Test Split
+
+Dataset was divided into:
+
+* 80% Training Data
+* 20% Testing Data
+
+Using:
+
+```python
+train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42
+)
+```
+
+---
+
+## 📈 Data Visualization
+
+The project includes the following visualizations:
+
+### 1. Organization Distribution Graph
+
+Displays the distribution of volunteers among different organization categories.
+
+### 2. Gender Distribution Graph
+
+Displays the percentage distribution of male and female volunteers.
+
+### 3. Model Accuracy Comparison Graph
+
+Compares the performance of Logistic Regression and Random Forest models.
+
+---
+
+## 🤖 Machine Learning Models
+
+### 1. Logistic Regression
+
+Logistic Regression was used as a baseline classification model.
+
+#### Performance
+
+* Accuracy: 61.54%
+* F1 Score: 0.556
+
+---
+
+### 2. Random Forest Classifier
+
+Random Forest Classifier was used as an ensemble learning model.
+
+#### Performance
+
+* Accuracy: 76.92%
+* F1 Score: 0.691
+
+---
+
+## 📊 Model Comparison
+
+| Model                    | Accuracy | F1 Score |
+| ------------------------ | -------- | -------- |
+| Logistic Regression      | 61.54%   | 0.556    |
+| Random Forest Classifier | 76.92%   | 0.691    |
+
+### Best Performing Model
+
+✅ Random Forest Classifier
+
+Accuracy: **76.92%**
+
+---
+
+## 📉 Evaluation Metrics
+
+The following metrics were used:
+
+* Accuracy Score
+* F1 Score
+* Confusion Matrix
+
+### Logistic Regression Results
+
+* Accuracy: 61.54%
+* F1 Score: 0.556
+
+### Random Forest Results
+
+* Accuracy: 76.92%
+* F1 Score: 0.691
 
 ---
 
 ## 📁 Project Structure
 
-```
+```text
 NayePankh_ML_Project/
+│
 ├── README.md
 ├── Volunteer-match.csv
 ├── volunteer.ipynb
+│
 ├── charts/
 │   ├── Accuracy_comparasion_Graph.jpg
 │   ├── Distribution_graph.jpg
 │   └── Gender_Distribution.jpg
+│
 └── screenshots/
-    ├── logistic.png
-    └── random_forest.png
+    ├── Logistic.png
+    └── Random_forest.png
 ```
 
 ---
 
-## 🚀 How to Open the Project
+## 🚀 How to Run the Project
 
-1. Open `volunteer.ipynb` in Jupyter Notebook or JupyterLab.
-2. Run the notebook cells in order.
+### Step 1: Install Required Libraries
 
-> Note: This project does not include a `requirements.txt` file in the current folder.
-
-- Good visualization of results
-
-### Challenges ❌
-- **Low Overall Accuracy** (~38% best case)
-  - Small dataset size (64 records)
-  - Limited feature engineering
-  - Class imbalance handling not implemented
-
-- **Unused Features**
-  - Skills column contains valuable text data (not processed)
-  - Could improve predictions with NLP/text mining
-
-- **No Hyperparameter Tuning**
-  - Default parameters used
-  - Potential for GridSearchCV optimization
-
----
-
-## 🔮 Future Improvements
-
-### 1. Dataset Expansion
-- Collect more volunteer records (target: 500-1000+)
-- Reduces overfitting and improves generalization
-
-### 2. Feature Engineering
-- Extract keywords from "Skills" column using TF-IDF
-- Create skill-based feature vectors
-- Use word embeddings (Word2Vec, BERT)
-
-### 3. Handle Class Imbalance
-- Implement SMOTE (Synthetic Minority Oversampling)
-- Use class weights in model: `class_weight='balanced'`
-
-### 4. Advanced Models
-- Try XGBoost, SVM, or Gradient Boosting
-- Implement Neural Networks (Deep Learning)
-- Ensemble methods combining multiple models
-
-### 5. Hyperparameter Optimization
-```python
-from sklearn.model_selection import GridSearchCV
-
-params = {
-    'n_estimators': [50, 100, 200, 300],
-    'max_depth': [5, 10, 15, None],
-    'min_samples_split': [2, 5, 10]
-}
-```
-
-### 6. Model Evaluation
-- Implement K-fold cross-validation
-- Generate ROC curves and AUC scores
-- Confusion matrix heatmaps
-- Per-class precision and recall
-
-### 7. Preprocessing Enhancements
-- Feature scaling (StandardScaler/MinMaxScaler)
-- Feature normalization
-- Outlier detection and handling
-
----
-
-## 📝 Dependencies
-
-```
-pandas>=1.3.0
-numpy>=1.21.0
-scikit-learn>=0.24.0
-matplotlib>=3.4.0
-seaborn>=0.11.0
-jupyter>=1.0.0
-```
-
-Install with:
 ```bash
-pip install pandas numpy scikit-learn matplotlib seaborn jupyter
+pip install pandas numpy matplotlib scikit-learn
 ```
 
+### Step 2: Open Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+### Step 3: Open Notebook
+
+```text
+volunteer.ipynb
+```
+
+### Step 4: Run All Cells
+
+Execute all notebook cells sequentially to reproduce the results.
+
 ---
 
-## 📞 Project Information
+## 🎯 Project Outcome
 
-**Project Name**: NayePankh Volunteer Matching  
-**Type**: Classification (Multi-class)  
-**Framework**: scikit-learn  
-**Language**: Python 3  
-**Platform**: Jupyter Notebook  
+The project successfully:
 
-**Dataset Size**: 64 records  
-**Classes**: 3 (Healthcare, Youth Development, Pet & Animal Service)  
-**Best Model**: Random Forest Classifier (38.46% accuracy)
+* Processed volunteer data
+* Encoded categorical and skill-based features
+* Built multiple Machine Learning models
+* Evaluated model performance
+* Compared classification algorithms
+* Generated useful visualizations
+
+Random Forest Classifier achieved the highest accuracy of **76.92%** and was selected as the final model.
 
 ---
 
-## 🎓 Learning Outcomes
+## 📚 Learning Outcomes
 
 This project demonstrates:
-- Data preprocessing and feature engineering
-- Implementation of multiple classification algorithms
-- Model evaluation using various metrics (Accuracy, F1-Score, Confusion Matrix)
-- Data visualization with matplotlib
-- Jupyter notebook workflow for ML projects
+
+* Data Preprocessing
+* Feature Engineering
+* Label Encoding
+* MultiLabelBinarizer Encoding
+* Classification Algorithms
+* Logistic Regression
+* Random Forest Classification
+* Model Evaluation
+* Data Visualization
+* Machine Learning Workflow
 
 ---
 
-## 📌 Notes
+## 📄 Project Information
 
-- The notebook contains all code, analysis, and results in one place
-- All visualizations are saved in the `charts/` and `screenshots/` folders
-- Results are reproducible with `random_state=42` set in models
-- This is a learning/prototype project - production deployment would require further optimization
+**Project Name:** NayePankh Volunteer Matching
+
+**Project Type:** Multi-Class Classification
+
+**Language:** Python
+
+**Framework:** Scikit-Learn
+
+**Development Environment:** Jupyter Notebook
+
+**Dataset Size:** 64 Records
+
+**Best Model:** Random Forest Classifier
+
+**Best Accuracy:** 76.92%
 
 ---
 
-## 🤝 Contributing
+## 📌 Conclusion
 
-To improve this project:
-1. Expand the dataset with more volunteer records
-2. Implement advanced feature engineering
-3. Test additional algorithms
-4. Optimize hyperparameters
-5. Deploy as a web application
+This project demonstrates how Machine Learning can be used to classify volunteers into suitable organization categories based on demographic details, availability, location, and skills. Multiple classification models were trained and evaluated, with Random Forest Classifier achieving the highest accuracy of 76.92%. The project provides practical experience in data preprocessing, feature engineering, model building, evaluation, and visualization.
 
 ---
 
 ## 📄 License
 
-This project is open for educational and research purposes.
+This project is intended for educational and academic purposes.
 
 ---
 
-## ✨ Thank You!
+### 👨‍💻 Developed By
 
-For questions or suggestions, please review the Jupyter notebook for detailed implementation and results.
+**Shiva Ram**
 
-**Happy Learning!** 🚀
+GitHub: https://github.com/shivarams890-png
 
 ---
 
-*Last Updated: June 2026*  
-*Project Status: ✅ Prototype - Ready for Enhancement*
+**Project Status:** ✅ Completed
